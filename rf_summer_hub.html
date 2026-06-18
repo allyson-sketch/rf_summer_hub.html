@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>R&F — Summer Hub 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --nav:#111110;
+  --nav-hover:rgba(255,255,255,0.06);
+  --nav-active:rgba(255,255,255,0.10);
+  --nav-border:rgba(255,255,255,0.08);
+  --bg:#F7F6F2;
+  --surface:#FFFFFF;
+  --surface2:#F0EEE9;
+  --border:rgba(0,0,0,0.09);
+  --border-med:rgba(0,0,0,0.15);
+  --text:#111110;
+  --text2:#6B6A66;
+  --text3:#A8A7A2;
+  --accent:#E8363A;
+  --accent-light:#FFF0F0;
+  --r-md:8px;
+  --r-lg:12px;
+  --sidebar:240px;
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar);
+  flex-shrink:0;
+  background:var(--nav);
+  height:100vh;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  padding:0 0 1rem;
+}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:99px;}
+
+.sidebar-logo{
+  padding:1.25rem 1rem 1rem;
+  border-bottom:0.5px solid var(--nav-border);
+  margin-bottom:0.5rem;
+}
+.sidebar-logo .wordmark{
+  font-family:'DM Serif Display',serif;
+  font-size:17px;
+  color:#fff;
+  letter-spacing:0.01em;
+}
+.sidebar-logo .tagline{
+  font-size:10px;
+  color:rgba(255,255,255,0.3);
+  margin-top:2px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+
+.nav-section-label{
+  font-size:10px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.25);
+  padding:1rem 1rem 0.4rem;
+}
+
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px 8px 1rem;
+  cursor:pointer;
+  border-radius:6px;
+  margin:0 6px 2px;
+  transition:background 0.12s;
+  text-decoration:none;
+}
+.nav-item:hover{background:var(--nav-hover);}
+.nav-item.active{background:var(--nav-active);}
+.nav-item .dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.nav-item .nav-name{
+  font-size:13px;
+  color:rgba(255,255,255,0.75);
+  flex:1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.nav-item.active .nav-name{color:#fff;}
+.nav-item .nav-pct{
+  font-size:10px;
+  color:rgba(255,255,255,0.25);
+}
+.nav-item.active .nav-pct{color:rgba(255,255,255,0.5);}
+
+.nav-home{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px 8px 1rem;
+  cursor:pointer;
+  border-radius:6px;
+  margin:0 6px 2px;
+  transition:background 0.12s;
+}
+.nav-home:hover{background:var(--nav-hover);}
+.nav-home.active{background:var(--nav-active);}
+.nav-home i{font-size:15px;color:rgba(255,255,255,0.5);}
+.nav-home span{font-size:13px;color:rgba(255,255,255,0.75);}
+.nav-home.active span{color:#fff;}
+
+.sidebar-footer{
+  margin-top:auto;
+  padding:1rem 1rem 0;
+  border-top:0.5px solid var(--nav-border);
+}
+.overall-label{font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;}
+.overall-bar-bg{height:3px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;}
+.overall-bar-fill{height:100%;background:var(--accent);border-radius:99px;transition:width 0.4s ease;}
+.overall-nums{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.3);margin-top:4px;}
+
+/* ── MAIN ── */
+.main{
+  flex:1;
+  height:100vh;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+}
+.main::-webkit-scrollbar{width:4px;}
+.main::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.12);border-radius:99px;}
+
+/* ── DASHBOARD ── */
+.dashboard{padding:2rem 2.5rem;}
+.dash-header{margin-bottom:2rem;}
+.dash-eyebrow{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.dash-title{font-family:'DM Serif Display',serif;font-size:36px;font-weight:400;color:var(--text);line-height:1.1;}
+.dash-sub{font-size:13px;color:var(--text2);margin-top:6px;}
+
+.dash-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:12px;
+}
+.dash-card{
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:1.25rem;
+  cursor:pointer;
+  transition:border-color 0.15s, transform 0.15s;
+  position:relative;
+  overflow:hidden;
+}
+.dash-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--proj-color,#ccc);
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+}
+.dash-card:hover{border-color:var(--border-med);transform:translateY(-1px);}
+.dash-card-icon{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;margin-bottom:0.75rem;
+}
+.dash-card-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px;}
+.dash-card-count{font-size:12px;color:var(--text3);margin-bottom:1rem;}
+.dash-prog-bg{height:4px;background:var(--surface2);border-radius:99px;overflow:hidden;}
+.dash-prog-fill{height:100%;border-radius:99px;transition:width 0.3s;}
+.dash-prog-label{font-size:11px;color:var(--text3);text-align:right;margin-top:3px;}
+
+/* ── PROJECT PAGE ── */
+.proj-page{display:none;flex-direction:column;flex:1;}
+.proj-page.active{display:flex;}
+
+.proj-header{
+  padding:1.75rem 2.5rem 0;
+  border-bottom:0.5px solid var(--border);
+}
+.proj-eyebrow{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:0.07em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:8px;
+}
+.proj-eyebrow .color-dot{width:7px;height:7px;border-radius:50%;}
+.proj-title{
+  font-family:'DM Serif Display',serif;
+  font-size:30px;font-weight:400;
+  color:var(--text);line-height:1.15;
+  margin-bottom:1.25rem;
+}
+
+.tab-bar{display:flex;gap:0;border-bottom:none;}
+.tab-btn{
+  font-size:13px;font-weight:500;
+  color:var(--text3);
+  padding:0.6rem 1rem;
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:color 0.12s,border-color 0.12s;
+  display:flex;align-items:center;gap:6px;
+  background:none;border-top:none;border-left:none;border-right:none;
+  font-family:'Inter',sans-serif;
+}
+.tab-btn i{font-size:14px;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+.proj-body{
+  flex:1;
+  overflow-y:auto;
+  padding:1.75rem 2.5rem;
+}
+.proj-body::-webkit-scrollbar{width:4px;}
+.proj-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.1);border-radius:99px;}
+
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ── TASKS ── */
+.task-progress-row{
+  display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;
+}
+.task-prog-bg{flex:1;height:5px;background:var(--surface2);border-radius:99px;overflow:hidden;border:0.5px solid var(--border);}
+.task-prog-fill{height:100%;border-radius:99px;transition:width 0.3s;}
+.task-prog-txt{font-size:12px;color:var(--text3);white-space:nowrap;}
+
+.task-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;
+  border-bottom:0.5px solid var(--border);
+}
+.task-item:last-of-type{border-bottom:none;}
+.task-circle{
+  width:18px;height:18px;border-radius:50%;
+  border:1.5px solid var(--border-med);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;cursor:pointer;
+  transition:all 0.15s;
+}
+.task-circle.done{background:var(--proj-color,var(--accent));border-color:var(--proj-color,var(--accent));}
+.task-circle.done i{color:#fff;font-size:10px;}
+.task-text{font-size:14px;color:var(--text);flex:1;}
+.task-text.done{color:var(--text3);text-decoration:line-through;}
+
+.add-task-form{
+  display:flex;align-items:center;gap:8px;
+  margin-top:1rem;
+  padding:8px 12px;
+  background:var(--surface2);
+  border-radius:var(--r-md);
+  border:0.5px dashed var(--border-med);
+}
+.add-task-form input{
+  flex:1;background:transparent;border:none;outline:none;
+  font-size:13px;font-family:'Inter',sans-serif;color:var(--text);
+}
+.add-task-form input::placeholder{color:var(--text3);}
+.add-task-form button{
+  font-size:12px;font-weight:500;color:var(--accent);
+  background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;
+  padding:2px 6px;border-radius:4px;
+}
+.add-task-form button:hover{background:rgba(232,54,58,0.07);}
+
+/* ── NOTES ── */
+.notes-area{
+  width:100%;min-height:320px;
+  font-size:14px;line-height:1.7;
+  font-family:'Inter',sans-serif;
+  color:var(--text);
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:1.25rem;
+  resize:vertical;
+  outline:none;
+  transition:border-color 0.15s;
+}
+.notes-area:focus{border-color:var(--border-med);}
+.notes-hint{font-size:11px;color:var(--text3);margin-top:6px;}
+
+/* ── LINKS ── */
+.links-list{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem;}
+.link-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-md);
+  transition:border-color 0.12s;
+}
+.link-item:hover{border-color:var(--border-med);}
+.link-item i{font-size:15px;color:var(--text3);}
+.link-item a{
+  font-size:13px;color:var(--accent);
+  text-decoration:none;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.link-item a:hover{text-decoration:underline;}
+.link-item .link-label{font-size:12px;color:var(--text2);}
+.link-del{
+  font-size:13px;color:var(--text3);cursor:pointer;
+  background:none;border:none;padding:2px 4px;border-radius:4px;
+}
+.link-del:hover{color:var(--accent);background:var(--accent-light);}
+
+.add-link-form{
+  display:flex;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;
+  background:var(--surface2);
+  border:0.5px dashed var(--border-med);
+  border-radius:var(--r-md);
+}
+.add-link-form input{
+  flex:1;min-width:140px;background:transparent;border:none;outline:none;
+  font-size:13px;font-family:'Inter',sans-serif;color:var(--text);
+}
+.add-link-form input::placeholder{color:var(--text3);}
+.add-link-form button{
+  font-size:12px;font-weight:500;color:var(--accent);
+  background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;
+}
+
+/* ── CHAT ── */
+.chat-thread{
+  display:flex;flex-direction:column;gap:12px;
+  margin-bottom:1.25rem;
+  max-height:420px;overflow-y:auto;
+  padding-right:4px;
+}
+.chat-thread::-webkit-scrollbar{width:3px;}
+.chat-thread::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.1);border-radius:99px;}
+
+.chat-msg{
+  display:flex;flex-direction:column;
+  max-width:80%;
+}
+.chat-msg.me{align-self:flex-end;}
+.chat-msg.them{align-self:flex-start;}
+.chat-bubble{
+  padding:9px 13px;
+  border-radius:12px;
+  font-size:13px;line-height:1.5;
+  color:var(--text);
+}
+.chat-msg.them .chat-bubble{
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-bottom-left-radius:3px;
+}
+.chat-msg.me .chat-bubble{
+  background:var(--nav);
+  color:rgba(255,255,255,0.9);
+  border-bottom-right-radius:3px;
+}
+.chat-meta{
+  font-size:10px;color:var(--text3);
+  margin-top:3px;
+  padding:0 4px;
+}
+.chat-msg.me .chat-meta{text-align:right;}
+
+.chat-composer{
+  display:flex;align-items:flex-end;gap:8px;
+  padding:10px 12px;
+  background:var(--surface);
+  border:0.5px solid var(--border);
+  border-radius:var(--r-lg);
+}
+.chat-composer textarea{
+  flex:1;background:transparent;border:none;outline:none;resize:none;
+  font-size:13px;line-height:1.5;font-family:'Inter',sans-serif;
+  color:var(--text);min-height:36px;max-height:100px;
+}
+.chat-composer textarea::placeholder{color:var(--text3);}
+.chat-send{
+  width:30px;height:30px;border-radius:7px;
+  background:var(--nav);
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:background 0.12s;
+}
+.chat-send:hover{background:#333;}
+.chat-send i{font-size:14px;color:#fff;}
+
+.section-label{
+  font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:0.75rem;font-weight:500;
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="wordmark">Ranger &amp; Fox</div>
+    <div class="tagline">Summer Hub · 2025</div>
+  </div>
+
+  <div class="nav-home active" id="nav-home" onclick="showDash()">
+    <i class="ti ti-layout-grid" aria-hidden="true"></i>
+    <span>All Projects</span>
+  </div>
+
+  <div class="nav-section-label">Studio Ops</div>
+  <div class="nav-item" data-proj="office" onclick="showProj('office')">
+    <div class="dot" style="background:#E8363A"></div>
+    <span class="nav-name">Office updates</span>
+    <span class="nav-pct" id="np-office">0%</span>
+  </div>
+  <div class="nav-item" data-proj="pipeline" onclick="showProj('pipeline')">
+    <div class="dot" style="background:#E8363A"></div>
+    <span class="nav-name">Production Pipeline</span>
+    <span class="nav-pct" id="np-pipeline">0%</span>
+  </div>
+  <div class="nav-item" data-proj="checklist" onclick="showProj('checklist')">
+    <div class="dot" style="background:#E8363A"></div>
+    <span class="nav-name">Project checklist</span>
+    <span class="nav-pct" id="np-checklist">0%</span>
+  </div>
+
+  <div class="nav-section-label">Creative</div>
+  <div class="nav-item" data-proj="sizzle" onclick="showProj('sizzle')">
+    <div class="dot" style="background:#534AB7"></div>
+    <span class="nav-name">Summer Sizzle</span>
+    <span class="nav-pct" id="np-sizzle">0%</span>
+  </div>
+  <div class="nav-item" data-proj="shottracker" onclick="showProj('shottracker')">
+    <div class="dot" style="background:#534AB7"></div>
+    <span class="nav-name">Shot Tracker</span>
+    <span class="nav-pct" id="np-shottracker">0%</span>
+  </div>
+
+  <div class="nav-section-label">Comms</div>
+  <div class="nav-item" data-proj="social" onclick="showProj('social')">
+    <div class="dot" style="background:#0F7A5A"></div>
+    <span class="nav-name">Social Media</span>
+    <span class="nav-pct" id="np-social">0%</span>
+  </div>
+  <div class="nav-item" data-proj="website" onclick="showProj('website')">
+    <div class="dot" style="background:#0F7A5A"></div>
+    <span class="nav-name">Website Updates</span>
+    <span class="nav-pct" id="np-website">0%</span>
+  </div>
+  <div class="nav-item" data-proj="newsletter" onclick="showProj('newsletter')">
+    <div class="dot" style="background:#0F7A5A"></div>
+    <span class="nav-name">Newsletter</span>
+    <span class="nav-pct" id="np-newsletter">0%</span>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="overall-label">Overall</div>
+    <div class="overall-bar-bg"><div class="overall-bar-fill" id="overall-fill" style="width:0%"></div></div>
+    <div class="overall-nums">
+      <span id="overall-done-txt">0 done</span>
+      <span id="overall-pct-txt">0%</span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main" id="main-area">
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="view-dashboard">
+    <div class="dash-header">
+      <div class="dash-eyebrow">Ranger &amp; Fox</div>
+      <h1 class="dash-title">Summer Projects</h1>
+      <p class="dash-sub">8 projects · Summer 2025 · Click any project to open it</p>
+    </div>
+    <div class="dash-grid" id="dash-grid"></div>
+  </div>
+
+  <!-- PROJECT PAGES (generated by JS) -->
+  <div id="proj-pages"></div>
+
+</main>
+
+<script>
+const PROJECTS = [
+  { id:'office',     name:'Office updates',               icon:'ti-building',        color:'#E8363A', iconBg:'#FFF0F0',
+    tasks:['Assess layout and furniture needs','Source new desk and chair options','Cable management overhaul','Update lighting setup','Refresh common areas'],
+    notes:'',links:[],msgs:[] },
+  { id:'pipeline',   name:'Production Pipeline',          icon:'ti-arrows-shuffle',  color:'#E8363A', iconBg:'#FFF0F0',
+    tasks:['Audit current project intake flow','Define milestone templates per project type','Build R&F project tracker V2','Document handoff checklist','Train team on new process'],
+    notes:'',links:[],msgs:[] },
+  { id:'checklist',  name:'Project checklist — start & wrap', icon:'ti-checklist',  color:'#E8363A', iconBg:'#FFF0F0',
+    tasks:['List all project kickoff steps','List all project wrap steps','Identify gaps in current process','Build fillable checklist template','Pilot on next new project'],
+    notes:'',links:[],msgs:[] },
+  { id:'sizzle',     name:'Summer Sizzle',                icon:'ti-sparkles',        color:'#534AB7', iconBg:'#F0EEFF',
+    tasks:['Pull selects from recent projects','Define format and duration','Write script or VO','Edit and color grade','Deliver for web and social formats'],
+    notes:'',links:[],msgs:[] },
+  { id:'shottracker',name:'Shot Tracker',                 icon:'ti-chart-bar',       color:'#534AB7', iconBg:'#F0EEFF',
+    tasks:['Define fields and shot status taxonomy','Build tracker template','Seed with active project data','Share with production team','Document how to use and update'],
+    notes:'',links:[],msgs:[] },
+  { id:'social',     name:'Social Media process',         icon:'ti-brand-instagram', color:'#0F7A5A', iconBg:'#E4F5ED',
+    tasks:['Define posting cadence and platforms','Create content calendar template','Build reusable asset library','Establish approval workflow'],
+    notes:'',links:[],msgs:[] },
+  { id:'website',    name:'Website Updates',              icon:'ti-world',           color:'#0F7A5A', iconBg:'#E4F5ED',
+    tasks:['Audit current site copy and portfolio','Update case studies with recent work','Refresh team bios and headshots','Review mobile responsiveness','SEO and metadata audit'],
+    notes:'',links:[],msgs:[] },
+  { id:'newsletter', name:'Newsletter',                   icon:'ti-mail',            color:'#0F7A5A', iconBg:'#E4F5ED',
+    tasks:['Define newsletter goals and audience','Choose platform (Mailchimp, Substack, etc.)','Design template','Write first issue','Set up subscriber list and signup flow'],
+    notes:'',links:[],msgs:[] },
+];
+
+// State: tasks as array of {label,done}
+const state = {};
+PROJECTS.forEach(p => {
+  state[p.id] = {
+    tasks: p.tasks.map(t => ({label:t, done:false})),
+    notes: '',
+    links: [],
+    msgs: [],
+    activeTab: 'tasks',
+  };
+});
+
+function pct(tasks){ if(!tasks.length) return 0; return Math.round(tasks.filter(t=>t.done).length/tasks.length*100); }
+function nowTime(){ const d=new Date(); return d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); }
+
+// ── BUILD DOM ──
+function buildDash(){
+  const grid = document.getElementById('dash-grid');
+  grid.innerHTML='';
+  PROJECTS.forEach(p=>{
+    const s=state[p.id];
+    const pc=pct(s.tasks);
+    const done=s.tasks.filter(t=>t.done).length;
+    const div=document.createElement('div');
+    div.className='dash-card';
+    div.style.setProperty('--proj-color',p.color);
+    div.onclick=()=>showProj(p.id);
+    div.innerHTML=`
+      <div class="dash-card-icon" style="background:${p.iconBg}">
+        <i class="ti ${p.icon}" style="color:${p.color}" aria-hidden="true"></i>
+      </div>
+      <div class="dash-card-name">${p.name}</div>
+      <div class="dash-card-count">${done} of ${s.tasks.length} tasks done</div>
+      <div class="dash-prog-bg"><div class="dash-prog-fill" style="width:${pc}%;background:${p.color}"></div></div>
+      <div class="dash-prog-label">${pc}%</div>`;
+    grid.appendChild(div);
+  });
+}
+
+function buildProjPages(){
+  const container=document.getElementById('proj-pages');
+  container.innerHTML='';
+  PROJECTS.forEach(p=>{
+    const div=document.createElement('div');
+    div.className='proj-page';
+    div.id='proj-'+p.id;
+    div.innerHTML=`
+      <div class="proj-header">
+        <div class="proj-eyebrow">
+          <span class="color-dot" style="background:${p.color}"></span>
+          Ranger &amp; Fox · Summer 2025
+        </div>
+        <div class="proj-title">${p.name}</div>
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="tasks" data-proj="${p.id}" onclick="switchTab('${p.id}','tasks')">
+            <i class="ti ti-checkbox" aria-hidden="true"></i> Tasks
+          </button>
+          <button class="tab-btn" data-tab="notes" data-proj="${p.id}" onclick="switchTab('${p.id}','notes')">
+            <i class="ti ti-notes" aria-hidden="true"></i> Notes
+          </button>
+          <button class="tab-btn" data-tab="links" data-proj="${p.id}" onclick="switchTab('${p.id}','links')">
+            <i class="ti ti-link" aria-hidden="true"></i> Links
+          </button>
+          <button class="tab-btn" data-tab="chat" data-proj="${p.id}" onclick="switchTab('${p.id}','chat')">
+            <i class="ti ti-message-circle" aria-hidden="true"></i> Conversation
+          </button>
+        </div>
+      </div>
+      <div class="proj-body" id="body-${p.id}">
+        <div class="tab-panel active" id="panel-tasks-${p.id}"></div>
+        <div class="tab-panel" id="panel-notes-${p.id}"></div>
+        <div class="tab-panel" id="panel-links-${p.id}"></div>
+        <div class="tab-panel" id="panel-chat-${p.id}"></div>
+      </div>`;
+    container.appendChild(div);
+    renderTasks(p.id);
+    renderNotes(p.id);
+    renderLinks(p.id);
+    renderChat(p.id);
+  });
+}
+
+// ── RENDER PANELS ──
+function renderTasks(id){
+  const p=PROJECTS.find(x=>x.id===id);
+  const s=state[id];
+  const pc=pct(s.tasks);
+  const done=s.tasks.filter(t=>t.done).length;
+  const el=document.getElementById('panel-tasks-'+id);
+  el.innerHTML=`
+    <div class="task-progress-row">
+      <div class="task-prog-bg"><div class="task-prog-fill" style="width:${pc}%;background:${p.color}"></div></div>
+      <span class="task-prog-txt">${done}/${s.tasks.length} done</span>
+    </div>
+    <div id="tasklist-${id}">
+      ${s.tasks.map((t,i)=>`
+        <div class="task-item">
+          <div class="task-circle ${t.done?'done':''}" onclick="toggleTask('${id}',${i})" style="${t.done?'--proj-color:'+p.color:''}">
+            ${t.done?'<i class="ti ti-check" aria-hidden="true"></i>':''}
+          </div>
+          <span class="task-text ${t.done?'done':''}">${t.label}</span>
+        </div>`).join('')}
+    </div>
+    <div class="add-task-form">
+      <i class="ti ti-plus" style="color:var(--text3);font-size:13px" aria-hidden="true"></i>
+      <input id="taskinput-${id}" placeholder="Add a task…" onkeydown="if(event.key==='Enter')addTask('${id}')"/>
+      <button onclick="addTask('${id}')">Add</button>
+    </div>`;
+}
+
+function renderNotes(id){
+  const s=state[id];
+  const el=document.getElementById('panel-notes-'+id);
+  el.innerHTML=`
+    <div class="section-label">Notes</div>
+    <textarea class="notes-area" id="notes-${id}" placeholder="Jot down anything — goals, context, decisions, reminders…" oninput="state['${id}'].notes=this.value">${s.notes}</textarea>
+    <div class="notes-hint">Auto-saved as you type</div>`;
+}
+
+function renderLinks(id){
+  const p=PROJECTS.find(x=>x.id===id);
+  const s=state[id];
+  const el=document.getElementById('panel-links-'+id);
+  const items=s.links.map((l,i)=>`
+    <div class="link-item">
+      <i class="ti ti-link" aria-hidden="true"></i>
+      <a href="${l.url}" target="_blank" rel="noopener">${l.label||l.url}</a>
+      <button class="link-del" onclick="removeLink('${id}',${i})" aria-label="Remove link"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>`).join('');
+  el.innerHTML=`
+    <div class="section-label">Links &amp; references</div>
+    <div class="links-list">${items||'<div style="font-size:13px;color:var(--text3);padding:8px 0;">No links yet — add one below</div>'}</div>
+    <div class="add-link-form">
+      <input id="linkinput-url-${id}" placeholder="Paste a URL…" style="flex:2;" onkeydown="if(event.key==='Enter')addLink('${id}')"/>
+      <input id="linkinput-label-${id}" placeholder="Label (optional)" style="flex:1;" onkeydown="if(event.key==='Enter')addLink('${id}')"/>
+      <button onclick="addLink('${id}')" style="font-size:12px;font-weight:500;color:${p.color};background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;">Add</button>
+    </div>`;
+}
+
+function renderChat(id){
+  const s=state[id];
+  const el=document.getElementById('panel-chat-'+id);
+  const msgs=s.msgs.map(m=>`
+    <div class="chat-msg ${m.from==='me'?'me':'them'}">
+      <div class="chat-bubble">${m.text}</div>
+      <div class="chat-meta">${m.from==='me'?'You':'Team'} · ${m.time}</div>
+    </div>`).join('');
+  el.innerHTML=`
+    <div class="section-label">Conversation</div>
+    <div class="chat-thread" id="chatthread-${id}">
+      ${msgs||'<div style="font-size:13px;color:var(--text3);padding:8px 0;">No messages yet — start the thread below</div>'}
+    </div>
+    <div class="chat-composer">
+      <textarea id="chatinput-${id}" placeholder="Write a note or message…" rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg('${id}','me')}"
+        oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+      <button class="chat-send" onclick="sendMsg('${id}','me')" aria-label="Send">
+        <i class="ti ti-send" aria-hidden="true"></i>
+      </button>
+    </div>`;
+}
+
+// ── ACTIONS ──
+function toggleTask(id,i){
+  state[id].tasks[i].done=!state[id].tasks[i].done;
+  renderTasks(id);
+  updateOverall();
+}
+function addTask(id){
+  const inp=document.getElementById('taskinput-'+id);
+  const v=inp.value.trim();
+  if(v){state[id].tasks.push({label:v,done:false});renderTasks(id);updateOverall();}
+}
+function addLink(id){
+  const url=document.getElementById('linkinput-url-'+id).value.trim();
+  const label=document.getElementById('linkinput-label-'+id).value.trim();
+  if(url){
+    const u=url.startsWith('http')?url:'https://'+url;
+    state[id].links.push({url:u,label:label||u});
+    renderLinks(id);
+  }
+}
+function removeLink(id,i){
+  state[id].links.splice(i,1);
+  renderLinks(id);
+}
+function sendMsg(id,from){
+  const inp=document.getElementById('chatinput-'+id);
+  const v=inp.value.trim();
+  if(v){
+    state[id].msgs.push({from,text:v,time:nowTime()});
+    inp.value='';inp.style.height='auto';
+    renderChat(id);
+    setTimeout(()=>{
+      const thread=document.getElementById('chatthread-'+id);
+      if(thread) thread.scrollTop=thread.scrollHeight;
+    },50);
+  }
+}
+
+// ── NAVIGATION ──
+function showDash(){
+  document.getElementById('view-dashboard').style.display='';
+  document.querySelectorAll('.proj-page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('nav-home').classList.add('active');
+  buildDash();
+}
+function showProj(id){
+  document.getElementById('view-dashboard').style.display='none';
+  document.querySelectorAll('.proj-page').forEach(el=>el.classList.remove('active'));
+  const pg=document.getElementById('proj-'+id);
+  if(pg) pg.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const ni=document.querySelector(`.nav-item[data-proj="${id}"]`);
+  if(ni) ni.classList.add('active');
+  document.getElementById('nav-home').classList.remove('active');
+}
+function switchTab(projId,tab){
+  state[projId].activeTab=tab;
+  const page=document.getElementById('proj-'+projId);
+  page.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.tab===tab);
+  });
+  page.querySelectorAll('.tab-panel').forEach(panel=>{
+    panel.classList.remove('active');
+  });
+  const activePanel=document.getElementById('panel-'+tab+'-'+projId);
+  if(activePanel) activePanel.classList.add('active');
+}
+
+// ── OVERALL PROGRESS ──
+function updateOverall(){
+  let total=0,done=0;
+  PROJECTS.forEach(p=>{
+    const s=state[p.id];
+    total+=s.tasks.length;
+    done+=s.tasks.filter(t=>t.done).length;
+    const pc=pct(s.tasks);
+    const npEl=document.getElementById('np-'+p.id);
+    if(npEl) npEl.textContent=pc+'%';
+  });
+  const overall=total?Math.round(done/total*100):0;
+  document.getElementById('overall-fill').style.width=overall+'%';
+  document.getElementById('overall-done-txt').textContent=done+' done';
+  document.getElementById('overall-pct-txt').textContent=overall+'%';
+}
+
+// ── INIT ──
+buildProjPages();
+buildDash();
+updateOverall();
+</script>
+</body>
+</html>
